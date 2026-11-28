@@ -1,0 +1,27 @@
+Bug_ID;Titulo;Severidad;Prioridad;Modulo;Pasos_reproduccion;Resultado_esperado;Resultado_actual;Datos_usados;Evidencia;Sugerido_por_IA;Confirmado_en_app;Notas
+BUG-01;Una salida (OUT) sobre stock 0 se acepta y deja el stock en negativo;Crítica;P0;Movimientos (OUT);"1. Iniciar sesión.
+2. Tener Etanol Absoluto 1L con stock 0 (stock 10, IN 5 y OUT 15).
+3. Registrar un OUT de 1 unidad.
+4. Revisar el stock del producto.";El OUT se rechaza con un mensaje y el stock sigue en 0.;El OUT se acepta y el stock queda en -1.;Producto: Etanol Absoluto 1L | Stock inicial: 10 | Secuencia: IN 5, OUT 15, OUT 1;Pendiente: adjuntar captura de la lista de productos con stock -1 y del historial.;Sí;Sí;Sugerido por la IA: riesgo #1 de la tabla de Gemini (stock negativo). Como se acepta sin concurrencia, BUG-05 podría ser el mismo defecto.
+BUG-02;ADJUST no permite ingresar la cantidad;Alta;P0;Movimientos (ADJUST);"1. Abrir Movimientos.
+2. Elegir el producto Etanol Absoluto 1L (en ese momento con stock -1).
+3. Seleccionar el tipo ADJUST.
+4. Intentar escribir 7 en el campo de cantidad.";Se acepta el 7 y el stock se sobrescribe a 7.;El campo no permite ingresar datos, así que no se puede registrar el ajuste.;Producto: Etanol Absoluto 1L | Stock en ese momento: -1 | Conteo físico: 7;Pendiente: adjuntar captura de el campo de cantidad bloqueado.;No;Sí;Sin confirmar si el bloqueo depende del stock negativo (efecto de BUG-01) o del rol. Probar con stock positivo y con admin. Gemini anticipó errores de cálculo en ADJUST, no un campo bloqueado.
+BUG-03;Doble clic en Guardar duplica el movimiento;Alta;P1;Movimientos (IN);"1. En DevTools, activar Slow 3G.
+2. Tener Calibrador Vernier con stock 1.
+3. Llenar un IN de 1 unidad.
+4. Hacer doble clic rápido en Guardar.
+5. Revisar el historial y el stock.";Se registra 1 movimiento y el stock queda en 2.;Se registran 2 movimientos y el stock queda en 3.;Producto: Calibrador Vernier | Stock inicial: 1 | IN: 1 | Red: Slow 3G;Pendiente: adjuntar captura de el historial con los 2 movimientos iguales.;Sí;Sí;Sugerido por la IA: riesgo #9 de Gemini (doble envío). Falta verificar si también ocurre con red normal.
+BUG-04;Al recargar (F5) tras un movimiento, aparece el login y el sistema vuelve a entrar sin pedir credenciales;Media;P1;Login / Sesión;"1. En DevTools, activar Slow 3G.
+2. Tener Calibrador Vernier con stock 3.
+3. Registrar un OUT de 1 unidad.
+4. Pulsar F5 mientras se procesa.
+5. Revisar la pantalla, el historial y el stock.";La recarga mantiene la sesión (o pide credenciales si expiró), con un solo movimiento y stock 2.;Aparece la pantalla de login y el sistema vuelve a entrar sin pedir credenciales. El movimiento sí se registra y el stock queda en 2.;Producto: Calibrador Vernier | Stock: 3 ? 2 | OUT: 1 | Red: Slow 3G;Pendiente: adjuntar captura de la pantalla de login que aparece tras F5.;No;Sí;Falta revisar en DevTools qué guarda el navegador de la sesión y si pasa también sin Slow 3G. El esperado es una propuesta: no estaba anotado.
+BUG-05;Dos salidas simultáneas del último ítem se aceptan las dos y dejan stock negativo;Crítica;P0;Movimientos (OUT) / Concurrencia;"1. Tener Protoboard 830 con stock 1.
+2. Abrir una sesión de admin y otra de operador, ambas con el formulario OUT 1 listo.
+3. Enviar las dos casi al mismo tiempo.
+4. Revisar el stock y el historial.
+5. Repetir varias veces.";"Una salida se acepta y la otra se rechaza; el stock queda en 0.";Las dos salidas se aceptan y el stock queda en -1. Se repitió varias veces con resultado similar.;Producto: Protoboard 830 | Stock inicial: 1 | OUT: 1 desde admin y 1 desde operador;Pendiente: adjuntar captura de el historial con los 2 OUT y del stock -1.;Sí;Sí;Sugerido por la IA: riesgo #1 de Gemini (condición de carrera). Hipótesis por verificar: puede ser el mismo defecto que BUG-01 y no una condición de carrera.
+BUG-06;El sistema permite SKU repetido;Media;P1;CRUD Productos;"1. Tener Mouse inalámbrico y otro producto con un SKU igual o similar.
+2. Editar la ubicación de Mouse inalámbrico.
+3. Revisar ambos productos.";El SKU es único: el sistema no permite que dos productos compartan SKU.;Existe un SKU repetido. La edición solo actualiza el producto seleccionado.;Producto: Mouse inalámbrico | SKU inicial: 10 | Campo editado: bodega;Pendiente: adjuntar captura de los dos productos con el mismo SKU.;Sí;Sí;Sugerido por la IA: riesgo #8 de Gemini (duplicidad de SKU). Falta anotar cómo se creó el SKU repetido (creación o edición) y el stock inicial.

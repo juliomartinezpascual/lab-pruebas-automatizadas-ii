@@ -1,0 +1,15 @@
+Orden;Case_ID;Titulo;Prioridad;Ejecutado_por;Resultado;Notas
+1;TC-01;Inicio de sesión exitoso como administrador;P0;Esneider Cordoba;Pass;Entré con admin / operador y sí cargó el dashboard. El usuario aparece arriba en el sidebar.
+2;TC-02;Restricción de opciones administrativas para el usuario Operador;P0;Esneider Cordoba;Pass;"Entré como operador. No veo el botón ""+ Producto"" ni Editar/Eliminar, bien."
+3;TC-03;Bloqueo de operaciones administrativas desde la API;P0;Esneider Cordoba;Blocked;No pude ejecutarlo, no tengo el servidor para probar la API. Solo probé la pantalla. Queda pendiente
+4;TC-05;Registro de producto y actualización del Dashboard;P0;Camilo Diaz;Pass;"	Creé un producto y el dashboard se actualizó solito. El contador de productos subió"
+5;TC-07;Validación de SKU duplicado;P0;Camilo Diaz;Blocked;El formulario me deja escribir y guardar el mismo SKU
+6;TC-09;Registro de entrada de inventario (IN);P0;Camilo Diaz;Pass;Hice una entrada de 3 unidades y el stock subió de 5 a 8
+7;TC-10;Registro de salida de inventario (OUT);P0;Camilo Diaz;Pass;Hice una salida de 7 unidades y el stock bajó de 8 a 1
+8;TC-11;"	Bloqueo de salida superior al stock disponible";P0;Esneider Cordoba;Blocked;En la pantalla el campo cantidad no me avisa si me paso del stock.
+9;TC-14;Activación y desactivación de alertas de stock bajo;P0;Esneider Cordoba;Fail;"No encontré cómo activar o desactivar alertas. Solo veo la pantalla ""Alertas stock"" con los productos bajos. El caso no coincide con lo que hay en la app."
+10;TC-19;Validación del proceso completo de gestión de inventario;P0;Esneider Cordoba;Fail;Hice entrada, salida, vi la alerta y exporté el CSV. Todo se movió bien. Pero no comparé si el CSV tiene los mismos números del dashboard.
+11;TC-08;Búsqueda de productos;P1;Camilo Diaz;Pass;"	Busqué por nombre y por SKU y la tabla cambió. El filtro de categoría también funciona."
+12;TC-12;Validación de cantidades inválidas;P1;Camilo Diaz;Pass;En el frontend no me permite, arroja una alerta
+13;TC-10;"	Exportación CSV";P1;Camilo Diaz;Fail;Descarga los Excel, pero nuevos productos agregadados no lo estan en el Excel
+14;TC-11;Límite de stock mínimo;P1;Camilo Diaz;Fail;Se puede escribir números negativos
